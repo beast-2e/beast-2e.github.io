@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block title %}Quotes | Beast{% endblock %} {% block
+content %}
+<h1>Quotes</h1>
+<p>Sometimes, words happen. Occasionally, we remember to write them down.</p>
+<p>
+  Here, we've documented some of our favorite Beastie utterances, most of which
+  are out of context (but let's be honest: were they any less random
+  <i>with</i> context?).
+</p>
+<p>Enjoy at your own risk.</p>
+
+<button
+  id="getRandomQuote"
+  type="button"
+  class="btn btn-outline-light mt-2 mb-3"
+>
+  Click for a random (real) Beastie quote!
+</button>
+<p>
+  <i><span id="quote"></span></i>
+</p>
+{% endblock %} {% block scripts %}
+<script>
+  const QUOTES = {{ quotes | tojson }};
+
+  const seenQuoteNums = [];
+
+  function randomQuote() {
+      let quoteText;
+      if (seenQuoteNums.length < QUOTES.length) {
+          let quoteNum = Math.floor(Math.random() * QUOTES.length);
+          while (seenQuoteNums.includes(quoteNum)) {
+              quoteNum = Math.floor(Math.random() * QUOTES.length);
+          }
+          quoteText = QUOTES[quoteNum];
+          seenQuoteNums.push(quoteNum);
+      } else {
+          quoteText = 'Congrats! You\'ve read all the quotes we have. Maybe you can help us document some new ones ...'
+      }
+      document.getElementById('quote').textContent = quoteText;
+  }
+
+  document.getElementById('getRandomQuote').addEventListener('click', randomQuote);
+</script>
+{% endblock %}

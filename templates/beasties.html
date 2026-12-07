@@ -1,0 +1,70 @@
+{% extends "base.html" %} {% block title %}Beasties | Beast{% endblock %} {%
+block head %}
+<style>
+  .beastie-columns {
+    column-gap: 1.5rem;
+  }
+  .beastie-columns > .card {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 575.98px) {
+    .beastie-columns {
+      column-count: 1;
+    }
+  }
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    .beastie-columns {
+      column-count: 2;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    .beastie-columns {
+      column-count: 3;
+    }
+  }
+  @media (min-width: 992px) {
+    .beastie-columns {
+      column-count: 4;
+    }
+  }
+</style>
+{% endblock %} {# A Beastie profile card. The bio may contain trusted HTML
+(links), so it is inserted unescaped. #}
+{% macro profile_card(beastie) %}
+<div class="card">
+  <img
+    src="{{ beastie.headshot_src or 'images/beast-logo.png' }}"
+    class="rounded-circle w-75 d-block mx-auto mt-3 mb-0"
+    alt="{{ beastie.name }}"
+  />
+  <div class="card-body text-center">
+    <h5 class="card-title">{{ beastie.name }}</h5>
+    <h6 class="card-subtitle text-body-secondary small">
+      {{ beastie.pronouns }}
+    </h6>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% if beastie.year %}
+    <li class="list-group-item small"><b>Year:</b> {{ beastie.year }}</li>
+    {% endif %} {% if beastie.course %}
+    <li class="list-group-item small"><b>Course:</b> {{ beastie.course }}</li>
+    {% endif %}
+  </ul>
+  {% if beastie.bio %}
+  <div class="card-body">
+    <p class="card-text small">"{{ beastie.bio | safe }}"</p>
+  </div>
+  {% endif %}
+</div>
+{% endmacro %} {% block content %}
+<h1 class="mb-3">Meet the Beasties</h1>
+<div class="beastie-columns">
+  {% for beastie in residents %} {{ profile_card(beastie) }} {% endfor %}
+</div>
+
+<h1 class="mt-4 mb-3">Alums</h1>
+<div class="beastie-columns">
+  {% for beastie in alums %} {{ profile_card(beastie) }} {% endfor %}
+</div>
+{% endblock %}

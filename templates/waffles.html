@@ -1,0 +1,69 @@
+{% extends "base.html" %} {% block title %}Waffles | Beast{% endblock %} {%
+block content %}
+<h1>Waffle Nights</h1>
+
+<p>
+  As a hall, we hold regular waffle* nights as well as many other cooking events
+  throughout the semester. Here's a sample of our cooking:
+</p>
+
+<div id="waffleCarousel" class="carousel slide w-50 mx-auto mb-3">
+  <div class="carousel-indicators">
+    {% for waffleSrc in waffle_images %}
+    <button
+      type="button"
+      data-bs-target="#waffleCarousel"
+      data-bs-slide-to="{{ loop.index0 }}"
+      {%
+      if
+      loop.first
+      %}
+      class="active"
+      {%
+      endif
+      %}
+    ></button>
+    {% endfor %}
+  </div>
+  <div class="carousel-inner">
+    {% for waffleSrc in waffle_images %} {% set waffleName =
+    waffleSrc.rsplit('.', 1)[0].replace('-', ' ') %}
+    <div class="carousel-item{% if loop.first %} active{% endif %}">
+      <img
+        src="images/{{ waffleSrc }}"
+        class="d-block w-100"
+        alt="{{ waffleName }}"
+      />
+      <div class="carousel-caption d-none d-md-block">
+        <p class="p-3 bg-black bg-opacity-50 text-white">{{ waffleName }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#waffleCarousel"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button
+    class="carousel-control-next"
+    type="button"
+    data-bs-target="#waffleCarousel"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<p>
+  <i
+    >* On a weekly basis, we hang out and bake sweet treats together: waffles
+    not guaranteed, but good vibes are!</i
+  >
+</p>
+{% endblock %}
