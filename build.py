@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import re
 import shutil
-import subprocess
-import sys
 import tomllib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -25,8 +25,7 @@ NAV_ITEMS: list[tuple[str, str]] = [
     ("nertz.html", "Nertz"),
 ]
 
-ATHENA_HOST = "athena.dialup.mit.edu"
-ATHENA_DIR = "/mit/beast/www"
+LOCAL_PORT = 8000
 
 
 class Beastie(TypedDict, total=False):
@@ -102,38 +101,20 @@ def build(out_dir: Path) -> None:
 
 
 def serve(out_dir: Path) -> None:
-    print(f"Serving {out_dir} at http://localhost:8000...")
-    subprocess.run(
-        [sys.executable, "-m", "http.server", "--directory", str(out_dir)]
+    handler = functools.partial(
+        SimpleHTTPRequestHandler, directory=str(out_dir)
     )
-
-
-def deploy(out_dir: Path, *, dry_run: bool) -> None:
-    result = subprocess.run(
-        ["git", "config", "beast.athenaUser"],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    kerb = result.stdout.strip()
-    host = f"{kerb}@{ATHENA_HOST}" if kerb else ATHENA_HOST
-
-    command = [
-        "rsync",
-        "-av",
-        "--delete",
-        *(["--dry-run"] if dry_run else []),
-        f"{out_dir}/",
-        f"{host}:{ATHENA_DIR}/",
-    ]
-    print(" ".join(command))
-    subprocess.run(command, check=True)
-    print("Succesfully deployed to www.mit.edu/~beast.")
+    with ThreadingHTTPServer(("", LOCAL_PORT), handler) as server:
+        print(f"Serving files at http://localhost:{LOCAL_PORT}")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build and deploy the Beast website"
+        description="Build and test the Beast website"
     )
     parser.add_argument(
         "--out",
@@ -146,24 +127,12 @@ def main() -> None:
         action="store_true",
         help="serve the output directory on localhost:8000 after building",
     )
-    parser.add_argument(
-        "--deploy",
-        action="store_true",
-        help="copy the output directory to the Athena locker after building",
-    )
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="with --deploy: rsync without copying",
-    )
     args = parser.parse_args()
 
     build(args.out)
 
     if args.serve:
         serve(args.out)
-    if args.deploy:
-        deploy(args.out, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":

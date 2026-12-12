@@ -4,25 +4,15 @@
   outputs =
     { self, nixpkgs }:
     let
+      pythonLibs = ps: [ ps.jinja2 ];
       site-builder =
         {
           lib,
           python3,
-          rsync,
-          git,
           writers,
         }:
         writers.writePython3Bin "site-builder" {
-          libraries = ps: [ ps.jinja2 ];
-          makeWrapperArgs = [
-            "--prefix"
-            "PATH"
-            ":"
-            (lib.makeBinPath [
-              rsync
-              git
-            ])
-          ];
+          libraries = pythonLibs;
         } (builtins.readFile ./build.py);
 
       website =
@@ -62,18 +52,23 @@
       }) nixpkgs.legacyPackages;
 
       devShells = builtins.mapAttrs (system: pkgs: {
-        default = pkgs.mkShell {
+        default = pkgs.mkShellNoCC {
           inputsFrom = [
             self.packages.${system}.site-builder
             self.packages.${system}.website
           ];
           packages = [
+            (pkgs.python3.withPackages pythonLibs)
+            pkgs.rsync
+            pkgs.imagemagick
             pkgs.ruff
             pkgs.ty
             pkgs.prettier
             pkgs.taplo
             pkgs.nixfmt
             pkgs.nil
+            pkgs.typos
+            pkgs.typos-lsp
           ];
         };
       }) nixpkgs.legacyPackages;
@@ -98,6 +93,7 @@
                 command = "prettier";
                 options = [ "--write" ];
                 includes = [
+                  "*.md"
                   "*.html"
                   "*.css"
                   "*.js"

@@ -29,9 +29,7 @@ block head %}
     }
   }
 </style>
-{% endblock %} {# A Beastie profile card. The bio may contain trusted HTML
-(links), so it is inserted unescaped. #}
-{% macro profile_card(beastie) %}
+{% endblock %} {% macro profile_card(beastie) %}
 <div class="card">
   <img
     src="{{ beastie.headshot_src or 'images/beast-logo.png' }}"
