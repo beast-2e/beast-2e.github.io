@@ -1,0 +1,34 @@
+{% extends "base.html" %} {% block title %}Beasties | Beast{% endblock %} {%
+macro profile_card(beastie) %}
+<article class="card">
+  <img
+    class="avatar"
+    src="{{ beastie.headshot_src or 'images/beast-logo.png' }}"
+    alt="{{ beastie.name }}"
+  />
+  <h2>{{ beastie.name }}</h2>
+  {% if beastie.pronouns %}
+  <p class="meta">{{ beastie.pronouns }}</p>
+  {% endif %} {% if beastie.year or beastie.course %}
+  <ul>
+    {% if beastie.year %}
+    <li><b>Year:</b> {{ beastie.year }}</li>
+    {% endif %} {% if beastie.course %}
+    <li><b>Course:</b> {{ beastie.course }}</li>
+    {% endif %}
+  </ul>
+  {% endif %} {% if beastie.bio %}
+  <p class="bio">"{{ beastie.bio | safe }}"</p>
+  {% endif %}
+</article>
+{% endmacro %} {% block content %}
+<h1>Meet the Beasties</h1>
+<div class="cards">
+  {% for beastie in residents %} {{ profile_card(beastie) }} {% endfor %}
+</div>
+
+<h1>Alums</h1>
+<div class="cards">
+  {% for beastie in alums %} {{ profile_card(beastie) }} {% endfor %}
+</div>
+{% endblock %}

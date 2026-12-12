@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{% block title %}Beast{% endblock %}</title>
+
+    <link rel="icon" type="image/x-icon" href="images/beast-logo.png" />
+    <link rel="stylesheet" href="style.css" />
+
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/beast-logo.png" alt="" width="30" height="30" />
+        2E @ MIT East Campus
+      </a>
+
+      <nav class="site-nav">
+        {% for href, label in nav_items %}
+        <a class="{% if active == label %}active{% endif %}" href="{{ href }}"
+          >{{ label }}</a
+        >
+        {% endfor %}
+      </nav>
+    </header>
+
+    <main class="container">{% block content %}{% endblock %}</main>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
