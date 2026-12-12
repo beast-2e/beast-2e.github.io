@@ -8,7 +8,15 @@
   --accent: red;
 }
 
-:where(body) {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-block-size: 100svh;
+  line-height: 1.5;
   margin: 0;
   background: var(--bg);
   color: var(--fg);
@@ -16,13 +24,40 @@
   line-height: 1.5;
 }
 
-:where(img) {
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
   display: block;
   max-inline-size: 100%;
   height: auto;
 }
 
-:where(a) {
+a {
   color: var(--accent);
 }
 
