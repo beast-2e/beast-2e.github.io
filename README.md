@@ -2,10 +2,8 @@
 
 ## Start Here
 
-This is the fourth major iteration of the Beast website, whose current version
-can be viewed [here](https://www.mit.edu/~beast). Compared to the previous
-version of the website, this version simplifies a lot of the CSS with Bootstrap
-and cleans up the JavaScript with jQuery.
+This is the fourth* major iteration of the Beast website, whose current version
+can be viewed [here](https://www.mit.edu/~beast).
 
 The purpose of this README is to make sure we have a continuation of knowledge
 between older and newer generations of Beasties. **Please add/edit/remove
@@ -57,7 +55,7 @@ on github.
 
 This website consists of [jinja2](https://jinja.palletsprojects.com/en/stable/)
 templating files in [`templates/`](./templates), data files in
-[`data/`](./data), images in [`images/`](./images), and a
+[`data/`](./data), static assets in [`public/`](./public), and a
 [`build.py`](./build.py) script. `build.py` can be ran with several options, but
 by default (`python3 build.py`) it will write an `out/` directory containing a
 generated website.
@@ -69,15 +67,15 @@ The list of beasties is contained in
 same format. To see _how_ this data is turned into a webpage, see the templating
 code in [`templates/beasties.html`](./templates/beasties.html) and `build.py`.
 
-The entries' `headshot_src` field should reference a valid image in `images/`.
-To ensure the site loads quickly, we use the
+The entries' `headshot_src` field should reference a valid image in
+`public/images/`. To ensure the site loads quickly, we use the
 [webp](https://developers.google.com/speed/webp) format and ensure each headshot
 image is 600x600 resolution. From the images people submit, which vary in format
 (jpg, png, etc) and size (some are _massive_, an old image was 10.8 mb), use
 something like `magick` to convert them:
 
 ```bash
-magick path/to/input/some-image-name -resize "600x600>" -quality 80 -define webp:method=6 images/some-image-name.webp
+magick path/to/input/some-image-name -resize "600x600>" -quality 80 -define webp:method=6 public/images/some-image-name.webp
 ```
 
 ### How do I add a new quote to the quotes page?

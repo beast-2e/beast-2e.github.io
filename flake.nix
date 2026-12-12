@@ -29,7 +29,7 @@
             fileset = lib.fileset.unions [
               ./data
               ./templates
-              ./images
+              ./public
             ];
           };
           nativeBuildInputs = [ site-builder ];

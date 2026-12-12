@@ -15,8 +15,7 @@ ROOT = Path.cwd()
 DEFAULT_OUT = ROOT / "out"
 DATA = ROOT / "data"
 TEMPLATES = ROOT / "templates"
-
-STATIC_DIRS = ("images",)
+PUBLIC = ROOT / "public"
 
 NAV_ITEMS: list[tuple[str, str]] = [
     ("beasties.html", "Beasties"),
@@ -89,8 +88,7 @@ def build(out_dir: Path) -> None:
         shutil.rmtree(out_dir)
     out_dir.mkdir()
 
-    for dirname in STATIC_DIRS:
-        shutil.copytree(ROOT / dirname, out_dir / dirname)
+    shutil.copytree(PUBLIC, out_dir, dirs_exist_ok=True)
 
     for name, context in pages.items():
         rendered = env.get_template(name).render(
