@@ -22,6 +22,7 @@ NAV_ITEMS: list[tuple[str, str]] = [
     ("quotes.html", "Quotes"),
     ("waffles.html", "Waffles"),
     ("nertz.html", "Nertz"),
+    ("events.html", "Events"),
 ]
 
 LOCAL_PORT = 8000
@@ -82,6 +83,7 @@ def build(out_dir: Path) -> None:
         },
         "waffles.html": {"active": "Waffles", "waffle_images": waffle_images},
         "nertz.html": {"active": "Nertz"},
+        "events.html": {"active": "Events"},
     }
 
     if out_dir.exists():
