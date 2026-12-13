@@ -14,6 +14,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
   min-block-size: 100svh;
   line-height: 1.5;
@@ -24,11 +28,21 @@ body {
   line-height: 1.5;
 }
 
+main {
+  inline-size: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
 img,
 picture,
 video,
 svg {
   display: block;
+  max-inline-size: 100%;
+  height: auto;
+}
+
+iframe {
   max-inline-size: 100%;
 }
 
@@ -42,29 +56,20 @@ select {
 h1,
 h2,
 h3,
-h4 {
-  text-wrap: balance;
+h4,
+h5,
+h6 {
   overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 p {
+  overflow-wrap: break-word;
   text-wrap: pretty;
-}
-
-img {
-  display: block;
-  max-inline-size: 100%;
-  height: auto;
 }
 
 a {
   color: var(--accent);
-}
-
-.container {
-  inline-size: min(100% - 2rem, 72rem);
-  margin-inline: auto;
-  padding-block: 1rem;
 }
 
 .site-header {
