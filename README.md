@@ -118,7 +118,7 @@ tool:
 
 ```sh
 python3 build.py # builds site files to out/
-rsync -avh --delete out/ <kerb>@athena.dialup.mit.edu:/mit/beast/www # authenticates to athena and copies out/ to /mit/beast/www
+rsync -rlvh --delete out/ <kerb>@athena.dialup.mit.edu:/mit/beast/www # authenticates to athena and copies out/ to /mit/beast/www
 ```
 
 To verify that your changes went through, visit the Beast website at
